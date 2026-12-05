@@ -314,6 +314,13 @@ def configure(c, logo=None, photos=None, reviews=False):
         if os.path.exists(hero):
             with open(hero, "rb") as f:
                 c.post("/api/admin/hero", files={"file": ("hero.jpg", f, "image/jpeg")}).raise_for_status()
+        # video de fondo de la portada: corte de arbustos (recortado, sin audio, ~0.8 MB). Motores viejos no lo aceptan.
+        hero_video = os.path.join(photos, "hero-video.mp4")
+        if os.path.exists(hero_video):
+            with open(hero_video, "rb") as f:
+                r = c.post("/api/admin/hero-video", files={"file": ("hero-video.mp4", f, "video/mp4")})
+            if r.status_code != 404:
+                r.raise_for_status()
         banner = os.path.join(photos, "shrubs-and-lawn.jpg")   # trabajo con los pinos de Oregón de fondo
         if os.path.exists(banner):
             with open(banner, "rb") as f:
