@@ -16,6 +16,7 @@ script que los carga en su página. El **motor** de la página y los instaladore
 - `content_es.json` — traducción al español de los textos del cliente.
 - `fotos/`, `logo.png`, `publicidad/` — imágenes (sin EXIF/GPS; placas y números de casa difuminados).
 - `cargar.sh` — corre `setup_bigs.py` contra el sitio instalado en el servidor.
+- `cargar-agente.sh` — carga solo las reglas del asistente de WhatsApp (no toca fotos ni reseñas).
 - `vercel/` — vista previa en Vercel (necesita el repo `sitios-clientes` al lado).
 
 ## Cargar o recargar los datos en el servidor
