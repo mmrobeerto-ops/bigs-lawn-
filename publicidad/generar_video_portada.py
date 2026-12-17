@@ -5,7 +5,7 @@ F = "/home/user/bigs-lawn-/fotos"
 OUT = sys.argv[1]  # uso: python3 publicidad/generar_video_portada.py /ruta/trabajo/hero-video.mp4 (luego copiar a fotos/)
 TMP = os.path.dirname(OUT)
 FPS, XF = 30, 0.5
-SIDE, MID, H, GAP = 412, 448, 720, 4  # 412 + 4 + 448 + 4 + 412 = 1280
+SIDE, MID, H, FADE = 452, 520, 720, 72  # columnas que se enciman 72 px y se funden (sin líneas entre ellas)
 LOOK = "eq=saturation=1.15:contrast=1.04"
 
 # (archivo, desde, hasta, recorte del contenido sin bandas: w:h:x:y)
@@ -62,8 +62,21 @@ def fotos(lista, nombre, entra):
 fotos(IZQ, "izq", 0)
 fotos(DER, "der", 1)
 
-# armar 1280x720 con separadores verde oscuro
-run(["-i", f"{TMP}/izq.mp4", "-i", f"{TMP}/mid.mp4", "-i", f"{TMP}/der.mp4", "-filter_complex",
-     f"[1:v]pad={MID+2*GAP}:{H}:{GAP}:0:color=0x0b2716[m];[0:v][m][2:v]hstack=3,trim=duration={T:.3f},format=yuv420p[v]",
+# armar 1280x720: el clip al centro y las fotos encima, con el borde de adentro en degradado
+from PIL import Image
+for lado in ("izq", "der"):
+    m = Image.new("L", (SIDE, H), 255)
+    for x in range(FADE):
+        col = SIDE - FADE + x if lado == "izq" else FADE - 1 - x
+        for y in range(H):
+            m.putpixel((col, y), int(255 * (1 - (x + 1) / (FADE + 1)) ** 1.6))
+    m.save(f"{TMP}/mask_{lado}.png")
+X0 = (1280 - MID) // 2
+run(["-i", f"{TMP}/izq.mp4", "-i", f"{TMP}/mid.mp4", "-i", f"{TMP}/der.mp4",
+     "-loop", "1", "-i", f"{TMP}/mask_izq.png", "-loop", "1", "-i", f"{TMP}/mask_der.png", "-filter_complex",
+     f"[1:v]pad=1280:{H}:{X0}:0:color=0x0b2716[base];"
+     f"[3:v]format=gray[mi];[4:v]format=gray[md];"
+     f"[0:v]format=rgba[li];[li][mi]alphamerge[l];[2:v]format=rgba[ri];[ri][md]alphamerge[r];"
+     f"[base][l]overlay=0:0:shortest=1[b1];[b1][r]overlay={1280-SIDE}:0:shortest=1,trim=duration={T:.3f},format=yuv420p[v]",
      "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-profile:v", "high", "-level", "4.0",
      "-movflags", "+faststart", OUT])

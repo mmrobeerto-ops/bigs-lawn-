@@ -16,9 +16,9 @@ import httpx
 
 SETTINGS = {
     "business_name": "BIG'S Lawn Service",
-    "tagline": "Beautiful lawns, healthy landscapes.",
+    "tagline": "Lawn & yard care done right.",
     "seo_services": "Lawn Care & Landscaping",
-    "about": "Lawn care, yard cleanups and landscaping for homes in Salem and Keizer, Oregon.",
+    "about": "On time, fair prices, and every bit of debris hauled away. Free estimates in Salem & Keizer.",
     # Basado en lo que dicen sus reseñas reales; falta la historia del negocio (desde cuándo, cómo empezó)
     "about_long": "BIG'S Lawn Service is run by its owner, Martin. Customers count on him to show up on time, answer "
                   "quickly and follow up afterward to make sure everything looks right. Every job ends the same way: "
@@ -40,7 +40,9 @@ SETTINGS = {
     "top_bar_text": "Free estimates · Fully insured",
     "legal_name": "BIG'S Lawn Service LLC",
     "license_text": "",                  # pendiente: número de CCB/LCB si lo tienen
-    "promo_text": "",
+    "promo_text": "Winter cleanups now booking: leaves, beds, gutters & haul-away. Free estimates.",  # cambiar en primavera
+    "est_default_package": "leaf-cleanup",   # la calculadora abre con el servicio de temporada (en primavera: lawn-maintenance)
+    "work_first": "1",                        # antes/después arriba de Servicios: es lo que más vende
     "rating_text": "5-star reviews from Salem customers on Google",   # todas las reseñas recibidas son de 5 estrellas
     "trust_badges": "Fully insured|Free estimates|Upfront pricing",
     "payments_text": "Ask us about payment options",                              # pendiente
