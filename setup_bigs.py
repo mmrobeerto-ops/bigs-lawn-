@@ -42,6 +42,7 @@ SETTINGS = {
     "license_text": "",                  # pendiente: número de CCB/LCB si lo tienen
     "promo_text": "Winter cleanups now booking: leaves, beds, gutters & haul-away. Free estimates.",  # cambiar en primavera
     "est_default_package": "leaf-cleanup",   # la calculadora abre con el servicio de temporada (en primavera: lawn-maintenance)
+    "bg_style": "rich",                       # fondo con luces suaves y textura de hojas
     "work_first": "1",                        # antes/después arriba de Servicios: es lo que más vende
     "rating_text": "5-star reviews from Salem customers on Google",   # todas las reseñas recibidas son de 5 estrellas
     "trust_badges": "Fully insured|Free estimates|Upfront pricing",
@@ -311,6 +312,13 @@ def configure(c, logo=None, photos=None, reviews=False):
     if logo:
         with open(logo, "rb") as f:
             c.post("/api/admin/logo", files={"file": (os.path.basename(logo), f)}).raise_for_status()
+        # versión clara para fondos oscuros (modo oscuro y footer); motores viejos no la tienen (404)
+        claro = os.path.join(os.path.dirname(os.path.abspath(logo)), "logo-claro.png")
+        if os.path.exists(claro):
+            with open(claro, "rb") as f:
+                r = c.post("/api/admin/logo-dark", files={"file": ("logo-claro.png", f)})
+                if r.status_code != 404:
+                    r.raise_for_status()
 
     if photos:
         slugs = {p["slug"]: p["id"] for p in c.get("/api/admin/packages").json()}
