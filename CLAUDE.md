@@ -17,6 +17,7 @@ script que los carga en su página. El **motor** de la página y los instaladore
 - `fotos/`, `logo.png`, `publicidad/` — imágenes (sin EXIF/GPS; placas y números de casa difuminados).
 - `cargar.sh` — corre `setup_bigs.py` contra el sitio instalado en el servidor.
 - `cargar-ajustes.sh` — sube solo los textos de portada, la promoción de temporada y el orden (no toca fotos ni reseñas).
+- `cargar-logo.sh` — sube solo el logo y su versión clara (`logo.png`, `logo-claro.png`; vectores en `logo-vector/`, original en `logo-original.png`).
 - `cargar-video.sh` — sube solo el video de portada (`fotos/hero-video.mp4`, hecho con `publicidad/generar_video_portada.py`).
 - `cargar-agente.sh` — carga solo las reglas del asistente de WhatsApp (no toca fotos ni reseñas).
 - `vercel/` — vista previa en Vercel (necesita el repo `sitios-clientes` al lado).
