@@ -48,8 +48,9 @@ Con $330/mes son ~25–60 conversaciones. Si 1 de cada 4 se vuelve trabajo de ~$
 
 ### Campaña A — "Mensajes Salem" (siempre encendida)
 - **Objetivo:** Interacción → **Mensajes** → destino **WhatsApp**.
-- **Ubicación:** Salem, OR y Keizer, OR, radio de **+10 millas** (incluye Turner, Aumsville, Independence/Monmouth si Martin va).
-  Excluir zonas que no atiende.
+- **Ubicación: por código postal**, los mismos de la página (`zip_codes` en `setup_bigs.py` / panel):
+  **97301, 97302, 97303, 97304, 97305, 97306, 97307, 97317** (Salem, West Salem, South Salem y Keizer).
+  Opción "personas que viven en esta ubicación" (no "que estuvieron de paso"). Si Martin agrega códigos en el panel, se agregan aquí.
 - **Edad:** 30–65+. **Sin intereses detallados** (que Meta encuentre al público solo: hoy funciona mejor que adivinar intereses).
 - **Ubicaciones del anuncio:** Advantage+ (Facebook, Instagram, historias, reels).
 - **Anuncios (3 a la vez; Meta reparte el dinero al que mejor funcione):**
