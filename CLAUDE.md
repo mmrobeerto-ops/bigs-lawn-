@@ -19,6 +19,7 @@ script que los carga en su página. El **motor** de la página y los instaladore
 - `cargar-ajustes.sh` — sube los textos de portada, la promoción, el orden y las secciones "Por qué elegirnos" y "Conocemos la zona" con sus fotos (no toca la galería ni las reseñas).
 - `fotos/ambiente/` — fotos de ambiente (no son trabajos de BIG'S): solo de fondo, nunca en la galería.
 - `publicidad/guia-fotos-martin.md` — qué fotos tomar y cómo.
+- `publicidad/facebook/` — paquete de Facebook/Instagram (perfil, portada, publicaciones, anuncios), hecho con `publicidad/generar_facebook.py` + `render_html.js`; plan en `publicidad/plan-facebook.md`.
 - `cargar-logo.sh` — sube solo el logo y su versión clara (`logo.png`, `logo-claro.png`; vectores en `logo-vector/`, original en `logo-original.png`).
 - `cargar-video.sh` — sube solo el video de portada (`fotos/hero-video.mp4`, hecho con `publicidad/generar_video_portada.py`).
 - `cargar-agente.sh` — carga solo las reglas del asistente de WhatsApp (no toca fotos ni reseñas).
