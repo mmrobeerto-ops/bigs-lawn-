@@ -16,7 +16,7 @@ import httpx
 
 SETTINGS = {
     "business_name": "BIG'S Lawn Service",
-    "tagline": "Lawn & yard care done right.",
+    "tagline": "Salem's 5-star lawn & yard care.",   # cierto: todas las reseñas de Google son de 5 estrellas
     "seo_services": "Lawn Care & Landscaping",
     "about": "On time, fair prices, and every bit of debris hauled away. Free estimates in Salem & Keizer.",
     # Basado en lo que dicen sus reseñas reales; falta la historia del negocio (desde cuándo, cómo empezó)
@@ -42,6 +42,24 @@ SETTINGS = {
     "license_text": "",                  # pendiente: número de CCB/LCB si lo tienen
     "promo_text": "Winter cleanups now booking: leaves, beds, gutters & haul-away. Free estimates.",  # cambiar en primavera
     "est_default_package": "leaf-cleanup",   # la calculadora abre con el servicio de temporada (en primavera: lawn-maintenance)
+    # "Por qué elegirnos": solo cosas comprobables (reseñas, seguro y lo que dicen los clientes). Nada de "el #1".
+    "why_title": "Why Salem homeowners choose BIG'S",
+    "why_items": "\n".join([
+        "The owner on every job | Martin is involved in every job and follows up afterward to make sure everything looks right.",
+        "5-star rated on Google | Every review from our Salem customers is 5 stars. Read them for yourself.",
+        "On time, every time | We show up when we say we will. Our customers mention it again and again.",
+        "Clear price before we start | Free estimate and the exact price before any work begins. No surprises on the bill.",
+        "Everything hauled away | Leaves, branches and debris leave with us. Your property is left clean and sharp.",
+        "Insured · Se habla español | Fully insured for your peace of mind. We speak English and Spanish.",
+    ]),
+    "local_title": "Made for Willamette Valley yards",
+    "local_text": "Salem's rain, moss and big trees call for yard care that fits. We know what local yards need in every season.",
+    "local_items": "\n".join([
+        "Wet leaves cleared before they smother the lawn and invite moss",
+        "Fresh bark dust that keeps beds clean and holds moisture through summer",
+        "Rhododendrons, hydrangeas and Japanese maples pruned at the right time",
+        "Gutters cleared before the heavy winter rain",
+    ]),
     "bg_style": "rich",                       # fondo con luces suaves y textura de hojas
     "work_first": "1",                        # antes/después arriba de Servicios: es lo que más vende
     "rating_text": "5-star reviews from Salem customers on Google",   # todas las reseñas recibidas son de 5 estrellas
@@ -61,6 +79,9 @@ SETTINGS = {
         "- Many customers speak Spanish: answer in Spanish when they write in Spanish (usted).",
     ]),
 }
+
+# fotos de las secciones de la portada (rutas dentro de fotos/)
+SECTION_PHOTOS = {"why": "shrubs-and-lawn.jpg", "local": "hedge-line.jpg", "cta": "ambiente/cortadora-atardecer.jpg"}
 
 FREE = "Every estimate is free"
 
@@ -342,6 +363,14 @@ def configure(c, logo=None, photos=None, reviews=False):
                 r = c.post("/api/admin/hero-video", files={"file": ("hero-video.mp4", f, "video/mp4")})
             if r.status_code != 404:
                 r.raise_for_status()
+        # fotos de secciones: "por qué elegirnos" y "conocimiento local" con trabajos reales; la banda final, de ambiente
+        for kind, name in SECTION_PHOTOS.items():
+            path = os.path.join(photos, name)
+            if os.path.exists(path):
+                with open(path, "rb") as f:
+                    r = c.post(f"/api/admin/site-image/{kind}", files={"file": (os.path.basename(name), f, "image/jpeg")})
+                if r.status_code != 404:   # motores viejos no tienen estas secciones
+                    r.raise_for_status()
         banner = os.path.join(photos, "shrubs-and-lawn.jpg")   # trabajo con los pinos de Oregón de fondo
         if os.path.exists(banner):
             with open(banner, "rb") as f:

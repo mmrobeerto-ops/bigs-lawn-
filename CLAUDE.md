@@ -16,7 +16,9 @@ script que los carga en su página. El **motor** de la página y los instaladore
 - `content_es.json` — traducción al español de los textos del cliente.
 - `fotos/`, `logo.png`, `publicidad/` — imágenes (sin EXIF/GPS; placas y números de casa difuminados).
 - `cargar.sh` — corre `setup_bigs.py` contra el sitio instalado en el servidor.
-- `cargar-ajustes.sh` — sube solo los textos de portada, la promoción de temporada y el orden (no toca fotos ni reseñas).
+- `cargar-ajustes.sh` — sube los textos de portada, la promoción, el orden y las secciones "Por qué elegirnos" y "Conocemos la zona" con sus fotos (no toca la galería ni las reseñas).
+- `fotos/ambiente/` — fotos de ambiente (no son trabajos de BIG'S): solo de fondo, nunca en la galería.
+- `publicidad/guia-fotos-martin.md` — qué fotos tomar y cómo.
 - `cargar-logo.sh` — sube solo el logo y su versión clara (`logo.png`, `logo-claro.png`; vectores en `logo-vector/`, original en `logo-original.png`).
 - `cargar-video.sh` — sube solo el video de portada (`fotos/hero-video.mp4`, hecho con `publicidad/generar_video_portada.py`).
 - `cargar-agente.sh` — carga solo las reglas del asistente de WhatsApp (no toca fotos ni reseñas).
